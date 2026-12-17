@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swiggy CampusDrop prototype</title>
+<meta name="claude:search" content="A clickable phone-app prototype of CampusDrop, a student feature for a food delivery app. You verify a student pass, ask an AI finder for cheap meals, build a squad cart with friends, pick a hostel delivery slot and see the bill split. Orange mobile mock-up beside a step guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#a3a3a3);--or:#fc8019;--deep:#e4002b;--line:light-dark(#e5e5e5,#2a2a2a);--card:light-dark(#fff,#181818);--soft:light-dark(#fff4ec,#2a1a0f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:28px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:40px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.guide{order:2}}
+h1{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px;border-top:6px solid var(--ink);padding-top:14px}
+.lede{color:var(--mut);max-width:60ch;margin:0 0 22px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.steps b.n{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:34px;line-height:1;color:var(--line)}
+.steps li.on b.n{color:var(--or)}.steps li.on h3{color:var(--ink)}
+.steps h3{margin:0;font-size:17px;color:var(--mut)}.steps p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.mcp{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--deep)}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+</style>
+<div class="wrap">
+<section class="guide">
+<h1>CampusDrop prototype</h1>
+<p class="lede">Riya, a hostel student, orders a 10 pm study-break meal with five friends. Click through the phone: every screen is one step of the user journey in our business case.</p>
+<ol class="steps" id="steps"></ol>
+<p class="note">Sample restaurants, prices and names for the demo. Red labels mark where the live build calls Swiggy MCP.</p>
+</section>
+<style>
+.phone{width:100%;max-width:380px;margin:0 auto;border:10px solid #111;border-radius:40px;background:var(--card);height:740px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgb(0 0 0/.18)}
+.bar{background:var(--or);color:#fff;padding:16px 18px 14px}
+.bar small{display:block;opacity:.9;font-size:13px}.bar strong{font-size:19px}
+.scr{flex:1;overflow-y:auto;padding:16px}
+.foot{padding:12px 16px;border-top:1px solid var(--line)}
+.btn{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--or);color:#fff;font-weight:700;font-size:16px}
+.btn.alt{background:transparent;color:var(--or);border:2px solid var(--or);margin-top:8px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--deep);margin:0 0 8px}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--card)}
+.pass{background:linear-gradient(135deg,#fc8019,#e4002b);color:#fff;border:0}
+.pass b{font-size:22px;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px}
+.chip.on{border-color:var(--or);background:var(--soft);color:var(--or)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.item small{display:block;color:var(--mut);font-size:13px}
+.add{min-width:64px;min-height:40px;border-radius:10px;border:2px solid var(--or);background:var(--card);color:var(--or);font-weight:700}
+.ai{display:flex;gap:8px;margin-bottom:12px}.ai input{flex:1;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:var(--card);color:var(--ink)}
+.ai button{min-width:52px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
+.who{font-weight:700;font-size:14px;margin:10px 0 2px}
+.strike{text-decoration:line-through;color:var(--mut);margin-right:6px}
+.big{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:30px;color:var(--or)}
+.tl{list-style:none;padding:0;margin:0}.tl li{padding:8px 0 8px 22px;position:relative;font-size:15px}
+.tl li::before{content:"";position:absolute;left:4px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.tl li.done::before{background:var(--or)}
+.pill{font-size:13px;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--soft);color:var(--or)}
+.pill.ok{background:#e7f6e7;color:#1f7a1f}
+.empty{color:var(--mut);font-size:14px}
+</style>
+<section aria-label="Phone prototype"><div class="phone"><div class="bar" id="bar"></div><div class="scr" id="scr"></div><div class="foot" id="foot"></div></div></section>
+</div>
+<script>
+{
+const STEPS=[["Verify student pass","College email unlocks rewards and the under-₹150 student menu.",""],
+["Pick a slot, add food","Choose a hostel slot; the menu shows meals under ₹150 open for that slot.","Swiggy MCP: restaurant and menu search"],
+["Build the squad cart","Share one link; friends add their own items to the same cart.","Swiggy MCP: cart"],
+["Checkout at a lower fee","Batched slot delivery cuts the fee; bill splits per person.","Swiggy MCP: place order"],
+["Collect at hostel point","One drop at the hostel point; friends settle by UPI, points earned.","Swiggy MCP: order tracking"]];
+const SLOTS={"8 pm":{fee:20,solo:35,t:["7:20 pm","7:45 pm","8:00 pm"]},"10 pm":{fee:15,solo:30,t:["9:20 pm","9:45 pm","10:00 pm"]},"12 am":{fee:25,solo:45,t:["11:20 pm","11:45 pm","12:00 am"]}};
+const MENU=[{r:"Campus Chaat Co.",n:"Pav bhaji",p:99,s:["8 pm","10 pm"]},{r:"Campus Chaat Co.",n:"Masala maggi",p:69,s:["8 pm","10 pm","12 am"]},
+{r:"Biryani Junction",n:"Egg biryani (half)",p:149,s:["8 pm","10 pm"]},{r:"Rolls Point",n:"Paneer kathi roll",p:119,s:["8 pm","10 pm","12 am"]},
+{r:"Rolls Point",n:"Chicken roll",p:139,s:["8 pm","10 pm","12 am"]},{r:"Night Owl Café",n:"Cold coffee",p:89,s:["10 pm","12 am"]},
+{r:"Night Owl Café",n:"Veg sandwich",p:99,s:["10 pm","12 am"]},{r:"South Bowl",n:"Masala dosa",p:109,s:["8 pm"]},{r:"South Bowl",n:"Mini thali",p:129,s:["8 pm"]}];
+const FRIENDS=[["Aman",[1,5,7]],["Kavya",[3,8]],["Rohit",[2,4]]];
+const S={step:0,email:"riya@iimsambalpur.ac.in",slot:"10 pm",cart:{Riya:[]},shared:false};
+let timers=[];
+const $=id=>document.getElementById(id);
+const sum=a=>a.reduce((x,i)=>x+MENU[i].p,0);
+const people=()=>Object.keys(S.cart);
+const food=()=>people().reduce((x,k)=>x+sum(S.cart[k]),0);
+const open=i=>MENU[i].s.includes(S.slot);
+const F=()=>SLOTS[S.slot];
+function steps(){$('steps').innerHTML=STEPS.map((s,i)=>`<li class="${i==S.step?'on':''}"><b class="n">${i+1}</b><div><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]?`<span class="mcp">${s[2]}</span>`:''}</div></li>`).join('')}
+function bar(t,sub){$('bar').innerHTML=`<small>${sub}</small><strong>${t}</strong>`}
+function itemRow(i,btn){const m=MENU[i],on=S.cart.Riya.includes(i);return `<div class="item"><div><strong>${m.n}</strong><small>${m.r} · ₹${m.p}</small></div>${btn?`<button class="add" data-add="${i}">${on?'Added':'Add'}</button>`:''}</div>`}
+const V=[
+()=>{bar("Student Pass","Swiggy CampusDrop");$('scr').innerHTML=`<p>Verify once with your college email to unlock student prices and rewards.</p>
+<label for="em" class="who">College email</label><div class="ai"><input id="em" value="${S.email}" inputmode="email"></div>
+${S.ok?`<div class="card pass"><small>Student Pass · verified</small><b>Riya S.</b>IIM Sambalpur · Hostel B<br>120 reward points · under-₹150 menu unlocked</div>`:''}`;
+$('foot').innerHTML=S.ok?`<button class="btn" data-go="1">Order for tonight</button>`:`<button class="btn" id="ver">Verify student pass</button>`},
+()=>{bar("Hostel B · "+S.slot+" slot","Delivering to");const list=MENU.map((m,i)=>i).filter(open);
+$('scr').innerHTML=`<p class="tag">Swiggy MCP: restaurant and menu search</p><p class="who" style="margin-top:0">Pick your hostel slot</p>
+<div class="chips">${Object.keys(SLOTS).map(s=>`<button class="chip ${s==S.slot?'on':''}" data-slot="${s}">${s} · ₹${SLOTS[s].fee} delivery</button>`).join('')}</div>
+<p class="who">Student menu · under ₹150 · open for ${S.slot}</p>${list.map(i=>itemRow(i,1)).join('')}`;
+foot1()},
+()=>{const n=people().length;bar("Squad cart · "+n+(n==1?" person":" people"),S.slot+" slot · Hostel B");
+$('scr').innerHTML=`<p class="tag">Swiggy MCP: cart</p><div class="card row"><span>Share this cart with your hostel friends</span><button class="pill" id="share" style="border:0;min-height:40px">${S.shared?'Shared':'Share link'}</button></div>
+${people().map(p=>`<p class="who">${p} · ₹${sum(S.cart[p])}</p>${S.cart[p].map(i=>itemRow(i,0)).join('')}`).join('')}
+${S.shared&&n<=FRIENDS.length?'<p class="empty">Friends are adding items…</p>':''}`;
+$('foot').innerHTML=`<button class="btn" data-go="3">Checkout · ₹${food()}</button>`},
+()=>{const n=people().length,f=F(),feeS=f.solo*n;bar("Checkout",S.slot+" slot drop");
+$('scr').innerHTML=`<p class="tag">Swiggy MCP: place order</p><div class="card"><div class="row"><span>Food (${n} ${n==1?'person':'people'})</span><strong>₹${food()}</strong></div>
+<div class="row"><span>Delivery (₹${f.fee} each)</span><span><span class="strike">₹${feeS}</span> <strong>₹${f.fee*n}</strong></span></div>
+<div class="row" style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px"><strong>Total to pay</strong><strong>₹${food()+f.fee*n}</strong></div>
+<div style="color:#1f7a1f;font-size:14px;font-weight:600;margin-top:4px">You saved ₹${feeS-f.fee*n} on delivery vs ordering alone</div></div>
+<p class="who">Split per person</p>${people().map(p=>`<div class="item"><span>${p}</span><strong>₹${sum(S.cart[p])+f.fee}</strong></div>`).join('')}`;
+$('foot').innerHTML=`<button class="btn" data-go="4">Place order · Riya pays ₹${sum(S.cart.Riya)+f.fee}</button>`},
+()=>{const t=F().t,n=people().length;bar("Arriving at "+t[2],"Hostel B common room");
+$('scr').innerHTML=`<p class="tag">Swiggy MCP: order tracking</p><div class="card"><span class="big">${n} orders</span><br>in one drop at Hostel B</div>
+<ul class="tl"><li class="done">Order placed · ${t[0]}</li><li class="done">Restaurants preparing</li><li>Partner picks up Hostel B orders · ${t[1]}</li><li>Drop at Hostel B common room · ${t[2]}</li></ul>
+<p class="who">Split payments (UPI)</p>${people().map((p,i)=>`<div class="item"><span>${p}</span><span class="pill ${i%2==0?'ok':''}">${i%2==0?'Paid':'Request sent'}</span></div>`).join('')}
+<div class="card pass" style="margin-top:12px"><b>+${10*n} points</b>Student Pass rewards</div>`;
+$('foot').innerHTML=`<button class="btn alt" id="reset">Start again</button>`}];
+function foot1(){const k=S.cart.Riya.length;$('foot').innerHTML=`<button class="btn" data-go="2" ${k?'':'disabled style="opacity:.5"'}>Open squad cart (${k})</button>`}
+function render(){V[S.step]();steps()}
+function join(){FRIENDS.forEach((f,j)=>timers.push(setTimeout(()=>{const ok=f[1].filter(open);const pick=ok.length?ok.slice(0,j==0?2:1):[MENU.findIndex((m,i)=>open(i))];S.cart[f[0]]=pick;if(S.step==2)render()},900*(j+1))))}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id=='ver'){S.email=$('em').value;S.ok=true}
+ else if(t.dataset.go){S.step=+t.dataset.go}
+ else if(t.dataset.slot){S.slot=t.dataset.slot;S.cart.Riya=S.cart.Riya.filter(open)}
+ else if(t.dataset.add){const i=+t.dataset.add,c=S.cart.Riya;c.includes(i)?c.splice(c.indexOf(i),1):c.push(i);t.textContent=c.includes(i)?'Added':'Add';foot1();return}
+ else if(t.id=='share'){if(S.shared)return;S.shared=true;join()}
+ else if(t.id=='reset'){timers.forEach(clearTimeout);timers=[];Object.assign(S,{step:0,ok:false,slot:"10 pm",cart:{Riya:[]},shared:false})}
+ else return;
+ render()});
+render();
+}
+</script>
+</body></html>
